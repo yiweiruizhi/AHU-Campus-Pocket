@@ -1,0 +1,101 @@
+/* 湖畔 / campus light */
+body{
+ --ridge:#48738b;--pine:#639e99;--haze:#bcd9e4;--lake:#9ecad9;
+ --sun:#ffcf7e;--chalk:#fff9e9;--glass:#7b9bad;
+ --shadow:0 6px 18px #35537309,0 1px 3px #35537306;
+ background:radial-gradient(ellipse 95% 345px at 91% -90px,var(--hero1),transparent),var(--bg);
+ background-repeat:no-repeat;min-height:100vh
+}
+body[data-theme=blue]{--accent:#366b99;--bg:#f1f6fa;--hero1:#c6e4fa;--hero2:#e8f5fb;--ink:#243f58;--soft:#e1eff8}
+body[data-theme=green]{--pine:#4b8972;--ridge:#477461;--haze:#bdd7c6;--lake:#9ac5b8;--glass:#7fa499}
+body[data-theme=lavender]{--pine:#8686b2;--ridge:#675d8f;--haze:#c6bbdd;--lake:#b6b4dc;--glass:#9486a5;--sun:#ffbf9b}
+body[data-theme=apricot]{--pine:#b47352;--ridge:#895b48;--lake:#dab594;--haze:#eed1ab;--glass:#ce957f;--sun:#ffa469}
+body[data-theme=anlongqing]{--pine:#7d8eac;--ridge:#4e6289;--lake:#aebed6;--haze:#cbcfe6;--sun:#f5bda1}
+body[data-theme=night]{--pine:#37626a;--ridge:#22405b;--haze:#3f617c;--lake:#375d79;--chalk:#89a5bd;--glass:#ffe3aa;--sun:#fff2cf;--shadow:0 7px 24px #07111f23}
+.shell{padding:18px clamp(14px,4.7vw,24px) calc(158px + env(safe-area-inset-bottom))}
+header{margin-bottom:18px}
+header .avatar{border-radius:50%;box-shadow:0 0 0 3px var(--paper),0 3px 12px #3352711c}
+#syncStatus{margin:0 0 18px;overflow-wrap:anywhere}
+#syncStatus[data-compact=yes]{background:transparent;padding:0 1px;gap:7px;margin:-8px 0 12px}
+#syncStatus[data-compact=yes]:before,.postcard .mini-label:before{content:"";display:inline-block;background:#5caa8d;border-radius:50%;width:6px;height:6px;flex-shrink:0}
+#syncStatus span{flex:1}
+#syncStatus button{flex-shrink:0}
+.eyebrow{color:var(--accent);letter-spacing:1px;font-size:11px}
+h1{overflow-wrap:anywhere;font-size:clamp(24px,7vw,32px);margin:4px 0 16px}
+.postcard{isolation:isolate;padding:19px 20px clamp(94px,28vw,166px);margin:15px 0 12px;background:linear-gradient(155deg,var(--hero2),var(--hero1));border-radius:24px;box-shadow:var(--shadow),inset 0 0 0 1px #ffffff47}
+.postcard .shore{position:absolute;bottom:0;left:0;width:100%;height:auto;z-index:0;pointer-events:none}
+.hour-hand,.minute-hand{transform-origin:0 49px}
+.hour-hand{transform:rotate(var(--hour-hand))}
+.minute-hand{transform:rotate(var(--minute-hand))}
+.postcard .watermark{width:108px;height:108px;top:7px;right:0;opacity:.068}
+.postcard .mini-label{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:12px}
+.postcard .mini-label:before{background:var(--accent);box-shadow:0 0 0 4px var(--badge-bg)}
+.postcard .badge{border:none;padding:5px 11px;font-size:12px;font-weight:650}
+.postcard h2{max-width:none;font-size:clamp(23px,6vw,31px);margin:14px 0 4px;letter-spacing:.2px}
+.postcard .muted{font-size:13px;color:var(--ink);opacity:.86;overflow-wrap:anywhere}
+.postcard .hours{display:flex;gap:10px;align-items:center;margin:12px 0 0;line-height:1.2;font-size:clamp(23px,6vw,33px)}
+.hours i{width:24px;height:1px;background:currentColor;opacity:.45}
+.hours span{font-weight:480}
+.elapsed{position:absolute;bottom:0;height:4px;background:#ffffff36;width:100%;left:0}
+.elapsed div{background:var(--accent);height:100%;border-radius:5px}
+.quiet{min-height:0}
+.quiet h2{margin-top:2px}
+.quiet button{padding:6px 0;color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){
+ body[data-motion=on] .gulls{animation:glide 7s ease-in-out 2 alternate}
+ @keyframes glide{to{transform:translate(13px,-5px)}}
+}
+/* Electricity and daily timeline */
+.card{border-color:transparent;box-shadow:var(--shadow)}
+.power-home{padding:15px;margin:0}
+.power-home-title{padding-inline:3px}
+.power-home-meters{gap:8px}
+.power-home-meter,.power-home-meter+.power-home-meter{border:none;border-radius:14px;background:var(--soft);padding:10px 12px}
+.power-home-meter:first-child{background:var(--warm)}
+.power-home-label,.power-home-amount small{color:var(--ink)}
+.power-home-amount{font-size:clamp(20px,5.4vw,27px);letter-spacing:-.5px}
+.meter-glyph{width:16px;height:16px;flex:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none;vertical-align:-3px;color:var(--accent)}
+.power-home-meter:first-child .meter-glyph,.power-meter:first-child .meter-glyph{color:#b97c34}
+.power-meter-name .meter-glyph,.power-limit .meter-glyph{margin-right:4px}
+.power-meter:not(.power-low){background:linear-gradient(150deg,var(--paper) 40%,var(--soft))}
+.power-meter:first-child:not(.power-low){background:linear-gradient(150deg,var(--paper) 40%,var(--warm))}
+.section{margin:22px 2px 10px}
+.section.row>h2:before{content:"";display:inline-block;height:.85em;width:4px;background:var(--accent);margin-inline-end:8px;border-radius:4px;vertical-align:-.02em}
+.card.event{padding:15px;gap:13px;align-items:stretch;margin:9px 0}
+.event .type{background:var(--accent);width:3px;position:relative;margin:6px 0 2px}
+.event .type:before{content:"";position:absolute;top:-2px;left:-3px;background:inherit;width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 3px var(--paper)}
+.event .clock{font-size:16px;letter-spacing:-.4px}
+.event .body h3{font-size:16px}
+.event .meta{font-size:12px}
+#gradeList>.card{margin:8px 0;padding:14px 16px;overflow-wrap:anywhere}
+#gradeList>.card>b{background:var(--soft);border-radius:14px;padding:7px 10px;min-width:54px;text-align:center;font-variant-numeric:tabular-nums;flex-shrink:0;max-width:40%}
+.plan-hero{border:0;background:linear-gradient(145deg,var(--hero1),var(--hero2));border-radius:24px}
+.plan-group{margin:9px 0}
+.plan-group progress{height:5px;margin-bottom:4px}
+.plan-group progress+.plan-course{margin-top:15px}
+.seg,.calendar-switch{border-radius:18px}
+.seg button,.calendar-switch button{border-radius:14px;font-weight:600}
+.week-board{box-shadow:var(--shadow);border:0}
+.week-head{background:linear-gradient(var(--soft),var(--paper))}
+.week-head .is-today b{border-radius:50%;line-height:29px}
+.week-chip{--mark:var(--accent);border:none;box-shadow:inset 0 3px var(--mark);padding-top:7px}
+.week-chip.tone-1{--mark:#5ca488}
+.week-chip.tone-2{--mark:#9982c0}
+.week-chip.tone-3{--mark:#d39b56}
+.week-chip.tone-4{--mark:#ce8492}
+.week-chip.changed{border-inline-start:3px solid var(--accent)}
+.week-chip span{opacity:.9}
+nav{bottom:calc(10px + env(safe-area-inset-bottom));width:calc(100% - 20px);max-width:624px;margin:auto;border:1px solid var(--line);border-radius:25px;padding:8px 4px;box-shadow:0 8px 32px #223d5d1c,0 2px 5px #223d5d0a}
+nav button{font-size:clamp(10px,2.65vw,12px);overflow-wrap:anywhere}
+nav .icon{width:min(42px,94%);border-radius:16px;margin-bottom:3px}
+nav button.active .icon{background:var(--accent);color:var(--button-ink)}
+nav button.active svg{stroke-width:1.9}
+.fab{bottom:calc(96px + env(safe-area-inset-bottom));border-radius:50%;border:3px solid var(--paper);display:grid;place-content:center}
+button.card,.fab,.week-controls button{transition:transform .16s ease}
+button.card:active,.fab:active,.week-controls button:active{transform:scale(.98)}
+@media(max-width:355px){
+ nav{width:calc(100% - 8px);padding-inline:1px}
+ .power-home{padding:12px}
+ .power-home-meter,.power-home-meter+.power-home-meter{padding:9px 7px}
+ .postcard{padding-inline:16px}
+}

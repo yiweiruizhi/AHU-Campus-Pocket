@@ -1,0 +1,12 @@
+.plan-entry{width:100%;text-align:start;font:inherit;color:var(--ink)}.plan-entry span,.plan-summary small,.plan-course small{color:var(--muted)}.plan-entry span{font-size:.86rem}.plan-hero{background:linear-gradient(125deg,var(--soft),var(--paper));border-inline-start:4px solid var(--accent)}.plan-hero small,.plan-hero .row:last-child,.plan-course em{font-size:.82rem}.plan-total{margin:12px 0;font-variant-numeric:tabular-nums}.plan-total strong{font-size:2.7rem;line-height:1.1;color:var(--accent)}.plan-hero progress,.plan-group progress{display:block;appearance:none;width:100%;height:6px;border:0;border-radius:8px;overflow:hidden;margin:10px 0;background:var(--line)}progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--accent);border-radius:8px}.plan-group{padding:15px 18px}.plan-summary,.plan-course{display:flex;align-items:center;justify-content:space-between;gap:12px}.plan-summary{background:none;border:0;width:100%;text-align:start;color:inherit;padding:0;font:inherit;min-height:44px}.plan-summary small,.plan-course small{display:block;margin-top:4px;font-weight:400}.plan-course{padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.plan-course em{font-style:normal;white-space:nowrap;border-radius:8px;padding:4px 8px;background:var(--soft);color:var(--muted)}.plan-course .plan-passed,.plan-course .plan-taking{color:var(--accent);font-weight:650}.plan-select{width:auto;max-width:50%}#planTable{width:100%;box-sizing:border-box}#planImportError{color:var(--accent)}
+
+.plan-summary [aria-hidden]{display:grid;place-items:center;width:26px;height:26px;flex:none;border-radius:50%;color:var(--accent);background:var(--soft);font-size:0}
+.plan-summary [aria-hidden]::before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:translateY(-2px) rotate(45deg)}
+.plan-summary[aria-expanded=true] [aria-hidden]::before{transform:translateY(2px) rotate(225deg)}
+.plan-course:last-child{padding-bottom:2px}
+.plan-course .plan-taking{background:var(--warm);color:var(--ink)}
+.plan-course .plan-passed{background:#e2f2e9;color:#316550}
+body[data-theme=night] .plan-course .plan-passed{background:#24423e;color:#a3e2c9}
+.plan-course .plan-failed{background:#fbe9e6;color:#933d34}
+body[data-theme=night] .plan-course .plan-failed{background:#553438;color:#ffd0c8}
+.plan-hero progress::-webkit-progress-value{background:linear-gradient(90deg,var(--accent),var(--ink))}

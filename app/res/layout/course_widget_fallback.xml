@@ -1,0 +1,4 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:padding="18dp" android:background="#EDF3F9">
+ <TextView android:id="@+id/widget_fallback_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#35435D" android:textSize="19sp" android:textStyle="bold" android:maxLines="2" android:ellipsize="end"/>
+ <TextView android:id="@+id/widget_fallback_detail" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#5175A2" android:textSize="13sp" android:layout_marginTop="8dp" android:maxLines="3" android:ellipsize="end"/>
+</LinearLayout>

@@ -1,0 +1,22 @@
+const assert=require('node:assert/strict'),M=require('./app/assets/model.js');
+let count=0;function test(name,f){f();count++;console.log('PASS '+name);}
+const times=[['08:00','08:45'],['08:50','09:35'],['09:50','10:35'],['10:40','11:25'],['11:30','12:15'],['14:00','14:45'],['14:50','15:35'],['15:50','16:35'],['16:40','17:25'],['17:30','18:15'],['19:00','19:45'],['19:50','20:35'],['20:40','21:25']];
+const courses=[{name:'Early',day:3,weeks:'1~18周',first:1,last:2},{name:'Evening',day:3,weeks:'1~3,5~18周',first:11,last:13},{name:'Skip',day:3,weeks:'8~10周',first:6,last:7},{name:'Weekend',day:6,weeks:'1~18周',first:1,last:2}];
+const sch={start:'2026-09-07',courses},cfg={times,timeConfirmed:true,hideWeekend:true,exceptions:{}};
+test('week one and preceding dates',()=>{assert.equal(M.weekFor('2026-09-07',sch.start),1);assert.equal(M.weekFor('2026-09-06',sch.start),0);});
+test('mixed week ranges',()=>{assert.equal(M.weekMatches('1~5,8~15周',7),false);assert.equal(M.weekMatches('1~5,8~15周',8),true);});
+test('odd/even weeks',()=>{assert.equal(M.weekMatches('1~18周(单)',3),true);assert.equal(M.weekMatches('1~18周(单)',4),false);assert.equal(M.weekMatches('2~18双周',4),true);});
+test('Wednesday is week 7 and missing weeks excluded',()=>assert.deepEqual(M.lessons(sch,cfg,'2026-10-21').map(c=>c.name),['Early','Evening']));
+test('weekends hidden',()=>assert.equal(M.lessons(sch,cfg,'2026-10-24').length,0));
+test('weekend toggle',()=>assert.equal(M.lessons(sch,{...cfg,hideWeekend:false},'2026-10-24').length,1));
+test('holiday takes precedence',()=>assert.equal(M.lessons(sch,{...cfg,exceptions:{'2026-10-21':'off'}},'2026-10-21').length,0));
+test('makeup maps original date and week, overriding weekend',()=>assert.deepEqual(M.lessons(sch,{...cfg,exceptions:{'2026-10-24':'2026-10-21'}},'2026-10-24').map(c=>c.name),['Early','Evening']));
+test('before first class focus',()=>assert.equal(M.focus(courses.slice(0,2),cfg,470).name,'Early'));
+test('ongoing class precedes future class',()=>assert.equal(M.focus(courses.slice(0,2),cfg,500).name,'Early'));
+test('after morning next evening',()=>assert.equal(M.focus(courses.slice(0,2),cfg,600).name,'Evening'));
+test('end boundary no stale lesson',()=>assert.equal(M.focus(courses.slice(0,2),cfg,575).name,'Evening'));
+test('after final class no stale focus',()=>assert.equal(M.focus(courses.slice(0,2),cfg,1300),null));
+test('unconfirmed times do not fabricate focus',()=>assert.equal(M.focus(courses,{...cfg,timeConfirmed:false},600),null));
+test('Shanghai midnight rollover independent of host timezone',()=>{assert.deepEqual(M.dateParts(new Date('2026-10-21T16:01:00Z')),{date:'2026-10-22',minutes:1});});
+test('day navigation crosses year',()=>assert.equal(M.addDays('2026-12-31',1),'2027-01-01'));
+console.log(count+' tests passed');

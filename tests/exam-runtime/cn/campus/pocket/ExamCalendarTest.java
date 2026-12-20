@@ -1,0 +1,14 @@
+package cn.campus.pocket;
+import android.content.Context;import org.json.*;import java.time.*;import java.util.*;
+public class ExamCalendarTest {
+ public static void main(String[] args)throws Exception{
+  Context c=new Context();Reminders.data.put("schedule",new JSONObject().put("account","TEST").put("studentKey","90000"));Reminders.data.put("settings",new JSONObject().put("timeConfirmed",false).put("hideWeekend",true));Reminders.data.put("localSettings",new JSONObject().put("notify",false).put("hideImported",true).put("lead",20));
+  JSONObject raw=ExamDataTest.raw(new JSONArray().put(ExamDataTest.row("9001","示例课程甲","2027-03-06","09:00","11:00")));JSONObject cache=ExamData.normalize(raw,"TEST","90000",1);Reminders.data.put("exams",cache);
+  long now=LocalDate.parse("2027-03-01").atTime(8,0).atZone(Planner.ZONE).toInstant().toEpochMilli();List<Planner.Event> events=ScheduleData.all(c,now,8);if(events.size()!=1||events.get(0).lead!=20||!events.get(0).place.contains("座位号 8"))throw new AssertionError("Saturday exam must survive hidden weekends/courses, unconfirmed clock and notifications off, preserving seat/default lead");if(WidgetLogic.select(events,now).event==null)throw new AssertionError("widget sees the imported exam");
+  Reminders.manual.put(new JSONObject(cache.getJSONArray("items").getJSONObject(0).toString()).put("id","manual").put("lead",7));events=ScheduleData.all(c,now,8);if(events.size()!=1||!events.get(0).id.equals("manual")||events.get(0).lead!=7)throw new AssertionError("manual entry and its reminder win without duplication");
+  Reminders.data.put("exams",ExamData.normalize(ExamDataTest.raw(new JSONArray()),"TEST","90000",2));if(ScheduleData.all(c,now,8).size()!=1||Reminders.manual.length()!=1)throw new AssertionError("empty school response must keep manual records");
+  Reminders.manual=new JSONArray();Reminders.data.put("exams",new JSONObject(cache.toString()).put("account","OTHER"));if(!ScheduleData.all(c,now,8).isEmpty())throw new AssertionError("account mismatch leaks exam");Reminders.data.put("exams",new JSONObject(cache.toString()).put("studentKey","99999"));if(!ScheduleData.all(c,now,8).isEmpty())throw new AssertionError("student identity mismatch leaks exam");
+  JSONObject far=ExamData.normalize(ExamDataTest.raw(new JSONArray().put(ExamDataTest.row("9005","远期考试","2027-12-01","09:00","11:00"))),"TEST","90000",3);Reminders.data.put("exams",far);if(ScheduleData.all(c,now,181).size()!=1||!ScheduleData.all(c,now,8).isEmpty())throw new AssertionError("far future alarm kept without appearing in next week widget");
+  System.out.println("PASS actual native calendar integration: Saturday, independent clock/course/notification settings, seat and lead, widget, manual preference, empty response, account/student scope and far-future alarm");
+ }
+}
