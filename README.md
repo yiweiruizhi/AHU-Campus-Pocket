@@ -1,5 +1,15 @@
 # 安大课间 · AHU Campus Pocket
 
+[![下载最新版 Android APK · 0.7.7](download.svg)](https://github.com/yiweiruizhi/AHU-Campus-Pocket/raw/refs/heads/apk/AHU-0.7.7.apk)
+
+**[直接下载最新版 APK · 0.7.7 水镜](https://github.com/yiweiruizhi/AHU-Campus-Pocket/raw/refs/heads/apk/AHU-0.7.7.apk)** · 3.60 MiB · Android 8.0+
+
+已有主线版可直接覆盖安装，无需卸载。独立版与主线数据不互通。
+
+[全部 23 个版本及更新日志](CHANGELOG.md) · [校验值](SHA256SUMS.txt)
+
+## 功能
+
 面向安徽大学学生的非官方 Android 校园助手。版本 0.7.7「水镜」，支持 Android 8.0 及以上。
 
 - **今日与课表**：查看最近课程、上课进度和周课表，支持手动添加日程、考试和提醒。
